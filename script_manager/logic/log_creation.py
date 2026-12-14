@@ -69,11 +69,15 @@ def new_run_log(app_data, script):
         host_id = f"{uuid.getnode():012x}"
     )
 
-    app_data["run_logs"].append(new_run_log)
-
     creation_query = """
     INSERT INTO run_logs (script_id, script_name, run_date, host_name, host_id)
     VALUES (?, ?, ?, ?, ?)
+    """
+    updated_run_count = (script.run_count or 0) + 1
+    update_script_query = """
+    UPDATE scripts
+    SET last_run = ?, run_count = ?
+    WHERE id = ?
     """
 
     db_path = app_data["config"]["files"]["app_db"]
@@ -89,8 +93,20 @@ def new_run_log(app_data, script):
             new_run_log.host_id
         )
     )
+    cur.execute(
+        update_script_query,
+        (
+            new_run_log.run_date.isoformat(),
+            updated_run_count,
+            script.id
+        )
+    )
     con.commit()
     con.close()
+
+    script.last_run = new_run_log.run_date
+    script.run_count = updated_run_count
+    app_data["run_logs"].append(new_run_log)
 
     run_logs_txt_path = Path(app_data["config"]["files"]["run_logs_txt"])
     with run_logs_txt_path.open("a", encoding="utf-8") as file:

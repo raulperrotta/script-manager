@@ -11,6 +11,8 @@ CONFIG_FORMAT = {
     ],
     "settings": [
         "sort_style",
+        "sort_reverse",
+        "supported_script_extensions",
     ],
     "folders": [
         "data_dir",

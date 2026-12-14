@@ -11,7 +11,9 @@ def run_script(app_data, script):
 
     file_extension = script_path.suffix.lower()
 
-    if sys.platform.startswith("win"):
+    os_is_windows = sys.platform.startswith("win")
+
+    if os_is_windows:
         if file_extension == ".py":
             args = [sys.executable, str(script_path)]
 
@@ -35,9 +37,10 @@ def run_script(app_data, script):
     process = subprocess.Popen(
         args,
         cwd=script_path.parent,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        stdin=subprocess.DEVNULL
+        creationflags=subprocess.CREATE_NEW_CONSOLE if os_is_windows else 0,
+        stdout=None if os_is_windows else subprocess.DEVNULL,
+        stderr=None if os_is_windows else subprocess.DEVNULL,
+        stdin=None if os_is_windows else subprocess.DEVNULL
     )
 
     script.process = process

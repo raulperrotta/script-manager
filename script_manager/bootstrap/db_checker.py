@@ -33,7 +33,7 @@ def schema_checker(path: Path, schema: dict):
         # verify table composition
         cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?;", (table,))
         if cur.fetchone() is None:
-            print("ERROR: invalid schema'")
+            print("ERROR: invalid schema")
             con.close()
             sys.exit(1)
 
