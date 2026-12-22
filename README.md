@@ -1,6 +1,6 @@
 # Script Manager
-#### Video Demo: [YouTube Link](https://www.youtube.com/watch?v=VIDEO_ID)
-[![Watch Demo](script_manager.png)](https://www.youtube.com/watch?v=VIDEO_ID)
+#### Video Demo: [YouTube Link](https://youtu.be/NtFpFnN97AQ)
+[![Watch Demo](script_manager.png)](https://youtu.be/NtFpFnN97AQ)
 
 ## Description
 
